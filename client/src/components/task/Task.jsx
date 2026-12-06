@@ -1,41 +1,56 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import jwt_decode from "jwt-decode";
-import TasksContainer from "./TasksContainer";
-import AddTask from "./AddTask";
-
-import "./task.css";
-import { useDispatch } from "react-redux";
 import { setTasks } from "../../slices/tasksSlice";
+import AddTask from "./AddTask";
+import TaskProgress from "./TaskProgress";
+import TaskFilters from "./TaskFilters";
+import TasksContainer from "./TasksContainer";
+import "./task.css";
 
 const Task = () => {
   const dispatch = useDispatch();
-
-  let token = localStorage.getItem("token");
-  let decodedToken = jwt_decode(token);
-  let userId = decodedToken.userId;
+  const navigate = useNavigate();
+  const [filter, setFilter] = useState("all");
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
     if (!token) {
-      alert("Token error");
+      navigate("/"); // change to your login route
       return;
     }
+
+    let userId;
+    try {
+      userId = jwt_decode(token).userId;
+    } catch {
+      localStorage.removeItem("token");
+      navigate("/"); // change to your login route
+      return;
+    }
+
     axios
       .get(`http://localhost:8000/task/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
-      .then((res) => {
-        dispatch(setTasks(res.data));
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  }, [token, userId]);
+      .then((res) => dispatch(setTasks(res.data)))
+      .catch((err) => console.log(err));
+  }, [token, dispatch, navigate]);
+
+  // AddTask decodes the token on render, so don't render it without one
+  if (!token) return null;
 
   return (
-    <div className="taskComponent">
+    <div className="tasks-page">
+      <div className="tasks-header">
+        <h2 className="tasks-title">Today’s tasks</h2>
+        <TaskProgress />
+      </div>
       <AddTask />
-      <TasksContainer />
+      <TaskFilters filter={filter} onChange={setFilter} />
+      <TasksContainer filter={filter} />
     </div>
   );
 };

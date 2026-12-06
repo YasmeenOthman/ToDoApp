@@ -1,160 +1,115 @@
-import React, { useState } from "react";
-import DeleteIcon from "@mui/icons-material/Delete";
-import { yellow, red, green, grey } from "@mui/material/colors";
-import Icon from "@mui/material/Icon";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { updateTask } from "../../slices/tasksSlice";
-import { deleteTask } from "../../slices/tasksSlice";
 import { ToastContainer, toast } from "react-toastify";
-import toastOptions from "../../Toastify";
-import "react-toastify/dist/ReactToastify.css";
-import EditTask from "./EditTask";
-import Modal from "../Modal/Modal";
 import axios from "axios";
+import "react-toastify/dist/ReactToastify.css";
+
+import { updateTask, deleteTask } from "../../slices/tasksSlice";
+import toastOptions from "../../Toastify";
+import EditTask from "./EditTask";
+import TaskItem from "./TaskItem";
+import Modal from "../Modal/Modal";
 import "./task.css";
 
-const TasksContainer = () => {
-  // tasks state  from redux store
-  let tasks = useSelector((state) => state.tasks.tasks);
+const TasksContainer = ({ filter = "all" }) => {
+  const tasks = useSelector((state) => state.tasks.tasks);
   const dispatch = useDispatch();
 
-  // edit states
-  const [showMore, setShowMore] = useState(false);
+  // edit state
   const [showEditOverlay, setShowEditOverlay] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState(null);
 
-  // delete states
+  // delete state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [deleteTaskId, setDeleteTaskId] = useState(null);
 
-  // -------- Edit a specific  task ------------
+  // ---------- Edit ----------
   const handleEdit = (taskId) => {
-    let task = tasks.find((task) => task._id === taskId);
-    if (task.status === "completed") {
-      alert("Can not edit completed tasks ");
-      return;
-    }
     setEditingTaskId(taskId);
     setShowEditOverlay(true);
   };
-  // --------Cancel the edit -----------------
+
   const handleCancelEdit = () => {
     setEditingTaskId(null);
     setShowEditOverlay(false);
   };
 
-  // -----Delete a specific task---------------
-  async function handleDelete(taskId) {
+  // ---------- Delete ----------
+  const handleDelete = (taskId) => {
     setDeleteTaskId(taskId);
     setIsModalOpen(true);
-  }
+  };
 
-  async function handleDeleteConfirm() {
+  const handleDeleteConfirm = async () => {
     try {
-      let res = await axios.delete(
-        `http://localhost:8000/task/delete/${deleteTaskId}`
+      const res = await axios.delete(
+        `http://localhost:8000/task/delete/${deleteTaskId}`,
       );
       toast.success(res.data.msg, toastOptions);
-      // Update tasks state locally by filtering out the deleted task
       dispatch(deleteTask(deleteTaskId));
+    } catch (error) {
+      toast.error(error.response?.data?.msg || error.message, toastOptions);
+    } finally {
       setIsModalOpen(false);
-    } catch (error) {
-      toast.error(error, toastOptions);
-    }
-  }
-  // --------- mark a task as completed---------
-  const handleCheckboxChange = async (taskId) => {
-    try {
-      let newValue;
-      tasks.map((task) => {
-        if (task._id === taskId) {
-          newValue = {
-            ...task,
-            status: task.status === "pending" ? "completed" : "pending",
-          };
-        }
-      });
-      let res = await axios.put(
-        `http://localhost:8000/task/update/${taskId}`,
-        newValue
-      );
-
-      // console.log(res.data);
-      dispatch(updateTask({ taskId, newValue }));
-    } catch (error) {
-      console.log(error);
+      setDeleteTaskId(null);
     }
   };
 
-  // render the edit and delete button
-  function renderMore() {
-    setShowMore(!showMore);
-  }
-  return (
-    <div className="container">
-      {tasks && tasks.length === 0 ? (
-        <p>No tasks to display yet...</p>
-      ) : (
-        tasks.map((task) => {
-          return (
-            <div
-              key={task._id}
-              className={`pending__items ${
-                task.status === "completed" ? "completed" : ""
-              }`}
-            >
-              <div className="first-section">
-                <input
-                  type="checkbox"
-                  checked={task.status === "completed"}
-                  className="checkbox"
-                  onChange={() => handleCheckboxChange(task._id)}
-                />
-                <p
-                  className={
-                    task.status === "completed" ? "completed-text" : ""
-                  }
-                >
-                  {task.text}
-                </p>
-              </div>
+  // ---------- Toggle completed ----------
+  const handleCheckboxChange = async (taskId) => {
+    const task = tasks.find((t) => t._id === taskId);
+    if (!task) return;
 
-              <div className="buttons-section">
-                <button
-                  className="btn-delete"
-                  onClick={() => handleDelete(task._id)}
-                >
-                  <DeleteIcon sx={{ color: yellow[100], fontSize: 30 }} />
-                </button>
-                {isModalOpen && (
-                  <Modal
-                    modalTitle="Delete Task"
-                    onCancel={() => setIsModalOpen(false)}
-                    onConfirm={handleDeleteConfirm}
-                  />
-                )}
-                <button
-                  className="btn-edit"
-                  onClick={() => handleEdit(task._id)}
-                >
-                  <Icon
-                    sx={{
-                      color:
-                        task.status === "completed" ? grey[500] : yellow[100],
-                      fontSize: 30,
-                      textDecoration:
-                        task.status === "completed" ? "line-through" : "none",
-                    }}
-                  >
-                    edit
-                  </Icon>
-                </button>
-              </div>
-            </div>
-          );
-        })
+    const newValue = {
+      ...task,
+      status: task.status === "pending" ? "completed" : "pending",
+    };
+
+    try {
+      await axios.put(`http://localhost:8000/task/update/${taskId}`, newValue);
+      dispatch(updateTask({ taskId, newValue }));
+    } catch (error) {
+      toast.error(error.response?.data?.msg || error.message, toastOptions);
+    }
+  };
+
+  // ---------- Filtering ----------
+  const visibleTasks = tasks.filter((task) => {
+    if (filter === "active") return task.status !== "completed";
+    if (filter === "completed") return task.status === "completed";
+    return true;
+  });
+
+  const emptyMessage = {
+    all: "Nothing planned yet. Add your first task.",
+    active: "No active tasks. Nice work!",
+    completed: "No completed tasks yet.",
+  }[filter];
+
+  return (
+    <div className="task-list">
+      {visibleTasks.length === 0 ? (
+        <p className="task-empty">{emptyMessage}</p>
+      ) : (
+        visibleTasks.map((task) => (
+          <TaskItem
+            key={task._id}
+            task={task}
+            onToggle={() => handleCheckboxChange(task._id)}
+            onEdit={() => handleEdit(task._id)}
+            onDelete={() => handleDelete(task._id)}
+          />
+        ))
       )}
+
+      {isModalOpen && (
+        <Modal
+          modalTitle="Delete Task"
+          onCancel={() => setIsModalOpen(false)}
+          onConfirm={handleDeleteConfirm}
+        />
+      )}
+
       {showEditOverlay && (
         <EditTask
           tasks={tasks}
@@ -162,6 +117,7 @@ const TasksContainer = () => {
           closeEditOverlay={handleCancelEdit}
         />
       )}
+
       <ToastContainer />
     </div>
   );

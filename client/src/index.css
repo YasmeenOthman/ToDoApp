@@ -1,6 +1,17 @@
-a {
-  text-decoration: none;
+:root {
+  --yellow: #ffd93d;
+  --yellow-dark: #f2c200;
+  --black: #111;
+  --bg: #fafaf7;
+  --card: #fff;
+  --border: #ecece6;
+  --border-strong: #d6d6cf;
+  --text-muted: #5c5c56;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.1);
 }
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -9,6 +20,18 @@ a {
 
 body {
   font-family: var(--fontFamily);
-  background-color: #fdfdfd;
-  color: var(--textDark);
+  background-color: var(--bg);
+  color: var(--black);
+}
+a {
+  text-decoration: none;
+}
+button,
+input {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid yellow;
+  outline-offset: 2px;
 }
