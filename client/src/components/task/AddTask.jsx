@@ -23,7 +23,7 @@ const AddTask = () => {
       const res = await axios.post(
         "http://localhost:8000/task/create",
         { text: newTaskText },
-        { headers: { Authorization: `Bearer ${token} ` } }
+        { headers: { Authorization: `Bearer ${token} ` } },
       );
 
       // Make another API call to get updated tasks list after adding the new task
@@ -31,7 +31,7 @@ const AddTask = () => {
         `http://localhost:8000/task/${userId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
-        }
+        },
       );
       dispatch(setTasks(updatedTasks.data));
       // Reset the task state to an empty string after adding the task
@@ -55,7 +55,7 @@ const AddTask = () => {
           onChange={handleChange}
         />
         <button className="addTodoBtn" type="submit">
-          <AddTaskIcon sx={{ color: green[500], fontSize: 45 }} />
+          <AddTaskIcon />
         </button>
       </form>
     </>

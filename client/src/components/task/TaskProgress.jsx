@@ -14,12 +14,10 @@ const TaskProgress = () => {
       <div
         className="progress-track"
         role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
         aria-valuenow={percent}
         aria-label="Tasks completed"
       >
-        <div className="progress-fill" style={{ width: `${percent}%` }} />
+        <div className="progress-fill" style={{ width: `${percent}%` }}></div>
       </div>
     </div>
   );

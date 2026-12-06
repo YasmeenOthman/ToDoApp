@@ -3,7 +3,6 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import jwt_decode from "jwt-decode";
-
 import { setTasks } from "../../slices/tasksSlice";
 import AddTask from "./AddTask";
 import TaskProgress from "./TaskProgress";
