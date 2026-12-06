@@ -1,9 +1,5 @@
 :root {
-  --mainColor: #ffb300;
-  --fontColor: #ffb300;
-  --fontFamily: "Poppins", sans-serif;
-  --textDark: #3d3c3c;
-  --inputBorder: #ddd;
+  /* --fontColor: #ffb300; */
   --hoverColor: #f09d4a;
 }
 
@@ -31,7 +27,7 @@
 
 .formHeader {
   font-size: 2.5rem;
-  color: var(--fontColor);
+  color: var(--yellow);
   margin-bottom: 10px;
   font-weight: 600;
 }
@@ -51,7 +47,7 @@
 }
 
 .formMessageLink:hover {
-  color: var(--fontColor);
+  color: var(--yellow);
 }
 
 .login__form {
@@ -70,14 +66,14 @@
   padding: 14px;
   margin-bottom: 20px;
   border-radius: 10px;
-  border: 1px solid var(--inputBorder);
+  border: 1px solid var(--border);
   font-size: 1rem;
 }
 
 .password-container {
   display: flex;
   align-items: center;
-  border: 1px solid var(--inputBorder);
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
   margin-bottom: 20px;
@@ -100,7 +96,7 @@
 
 .login__form > button {
   width: 100%;
-  background-color: var(--mainColor);
+  background-color: var(--yellow);
   color: white;
   padding: 12px;
   font-size: 1.2rem;
