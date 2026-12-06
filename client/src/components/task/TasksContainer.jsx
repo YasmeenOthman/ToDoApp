@@ -53,7 +53,7 @@ const TasksContainer = () => {
   async function handleDeleteConfirm() {
     try {
       let res = await axios.delete(
-        `http://localhost:8000/task/delete/${deleteTaskId}`
+        `http://localhost:8000/task/delete/${deleteTaskId}`,
       );
       toast.success(res.data.msg, toastOptions);
       // Update tasks state locally by filtering out the deleted task
@@ -77,7 +77,7 @@ const TasksContainer = () => {
       });
       let res = await axios.put(
         `http://localhost:8000/task/update/${taskId}`,
-        newValue
+        newValue,
       );
 
       // console.log(res.data);
@@ -94,7 +94,7 @@ const TasksContainer = () => {
   return (
     <div className="container">
       {tasks && tasks.length === 0 ? (
-        <p>No tasks to display yet...</p>
+        <p>Nothing planned yet. Add your first task.</p>
       ) : (
         tasks.map((task) => {
           return (
