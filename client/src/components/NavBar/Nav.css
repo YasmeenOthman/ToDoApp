@@ -1,6 +1,4 @@
-/* * {
-  --fontFamily: fantasy;
-} */
+/* 
 html {
   font-size: 16px;
 }
@@ -92,5 +90,132 @@ html {
   }
   .navbar h1 {
     font-size: 20px;
+  }
+} */
+/* ---------- Header ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-logo);
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: var(--black);
+}
+
+/* ---------- Links ---------- */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #444;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.nav-link:hover:not(.nav-link--on):not(.nav-link--cta) {
+  color: var(--black);
+  background: #f0f0ea;
+}
+
+.nav-link--on {
+  color: var(--black);
+  background: #fff8d6;
+  border-bottom-color: var(--yellow);
+}
+
+.nav-link--cta {
+  font-weight: 700;
+  color: var(--black);
+  background: var(--yellow);
+}
+
+.nav-link--cta:hover {
+  background: var(--yellow-dark);
+}
+
+/* ---------- Hamburger (mobile only) ---------- */
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background: #f0f0ea;
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 768px) {
+  .navbar-inner {
+    padding: 8px 16px;
+  }
+
+  .nav-logo {
+    font-size: 1.9rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 16px 16px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .nav-menu--open {
+    display: flex;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
   }
 }
