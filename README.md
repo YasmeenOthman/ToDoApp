@@ -2,6 +2,8 @@
 ## Project Description
 A simple Todo app that allows users to create, edit, and delete tasks with authentication. The main goal is to implement basic CRUD operations with authentication features.
 
+
+
 ## Features
 - **User Authentication:** Users can create accounts, log in, and log out securely.
 - **Create Task:** Users can add new tasks to their todo list.
@@ -32,6 +34,9 @@ A simple Todo app that allows users to create, edit, and delete tasks with authe
   
   </tr>
 </table>
+
+## Live preview
+https://deploy-preview-5--palnner.netlify.app/
 
 ## Getting Started:
 
