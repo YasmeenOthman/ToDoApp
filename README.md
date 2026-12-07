@@ -36,7 +36,7 @@ A simple Todo app that allows users to create, edit, and delete tasks with authe
 </table>
 
 ## Live preview
-https://deploy-preview-5--palnner.netlify.app/
+https://deploy-preview-9--palnner.netlify.app/
 
 ## Getting Started:
 
