@@ -86,7 +86,9 @@ const Nav = () => {
 
       {isModalOpen && (
         <Modal
-          modalTitle="Logout"
+          modalTitle="Log out"
+          message="You’ll need to log in again to see your tasks."
+          confirmLabel="Log out"
           onCancel={() => setIsModalOpen(false)}
           onConfirm={handleLogoutConfirm}
         />

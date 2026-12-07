@@ -104,7 +104,10 @@ const TasksContainer = ({ filter = "all" }) => {
 
       {isModalOpen && (
         <Modal
-          modalTitle="Delete Task"
+          modalTitle="Delete task"
+          message="This task will be removed from your list."
+          confirmLabel="Delete"
+          danger
           onCancel={() => setIsModalOpen(false)}
           onConfirm={handleDeleteConfirm}
         />
