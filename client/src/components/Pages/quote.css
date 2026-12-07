@@ -1,54 +1,77 @@
-/* Quote component style */
-
-.quoteContainer {
-  border: none;
-  width: 70%;
-  height: 20vh;
-  margin: 70px auto;
-  background-color: black;
-  color: whitesmoke;
-  border-radius: 20px;
-  box-shadow: 10px 10px 100px rgb(248, 238, 159);
-  position: relative;
-}
-.quoteBody {
-  padding-top: 50px;
-  font-family: var(--font-family);
-  font-size: 1.15rem;
-  text-align: center;
-  min-height: 150px;
-  animation: pageNameAnimation 5s forwards;
-}
-.quoteAuthor {
-  margin: 20px;
-  font-size: 100%;
-  font-family: var(--font-family);
-  text-align: center;
-  color: rgba(225, 220, 220, 0.871);
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  font-size: large;
+.quote {
+  margin: 0;
+  padding: 4px 0 4px 20px;
+  border-left: 4px solid var(--yellow);
+  animation: quote-in 0.8s ease both;
 }
 
-@keyframes pageNameAnimation {
-  0% {
-    transform: scale(1);
+.quote__text {
+  margin: 0;
+  font-family: var(--font-logo);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--black);
+}
+
+.quote__author {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.quote__author cite {
+  font-style: normal;
+}
+
+.quote__author cite::before {
+  content: "— ";
+}
+
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  100% {
-    transform: scale(1.1);
-    color: gold;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-@media screen and (max-width: 768px) {
-  .quoteContainer {
-    width: 90%;
+.quote-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: 12px;
+}
+
+.quote__next {
+  align-self: inherit;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.quote__next:hover {
+  color: var(--black);
+  background: #f0f0ea;
+}
+@media screen and (max-width: 600px) {
+  .quote__text {
+    font-size: 1.35rem;
   }
-  .quoteBody {
-    font-size: 0.9rem;
-  }
-  .quoteAuthor {
-    font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote {
+    animation: none;
   }
 }
