@@ -1,81 +1,112 @@
-import React, { useState, useEffect } from "react";
-import axios from "axios";
-import "./EditTask.css";
+import { useEffect, useId, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
+import axios from "axios";
 import { updateTask } from "../../slices/tasksSlice";
+import "./EditTask.css";
 
-const EditTask = ({ taskId, closeEditOverlay, tasks }) => {
+const EditTask = ({ taskId, tasks, closeEditOverlay }) => {
   const dispatch = useDispatch();
-  const [editedTask, setEditedTask] = useState("");
+  const dialogRef = useRef(null);
+  const titleId = useId();
+  const inputId = useId();
+  const errorId = useId();
+
+  // The task is already in the Redux list, so no extra request is needed
+  const task = tasks.find((t) => t._id === taskId);
+
+  const [text, setText] = useState(task?.text ?? "");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    // Fetch the task data that needs to be updated  based on taskId
-    async function fetchTask() {
-      try {
-        const response = await axios.get(
-          `http://localhost:8000/task/edit/${taskId}`
-        );
-        // to render the task data in the edit form
-        setEditedTask(response.data.text);
-      } catch (error) {
-        console.log(error);
-      }
+    const dialog = dialogRef.current;
+    dialog.showModal(); // focuses the input, the first focusable element
+    return () => dialog.close();
+  }, []);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const trimmed = text.trim();
+
+    if (!trimmed) {
+      setError("Task text can’t be empty.");
+      return;
     }
-    fetchTask();
-  }, [taskId]);
+    if (!task) return;
 
-  async function handleSave() {
-    let newValue;
-    // Trim the editedTask to remove leading and trailing whitespace
-    const trimmedTask = editedTask.trim();
+    const newValue = { ...task, text: trimmed };
+    setSaving(true);
+    setError("");
 
-    if (trimmedTask === "") {
-      // If the trimmed task is empty, display an error message and do not proceed with the update
-      alert("Task text cannot be empty.");
-    } else {
-      tasks.map((task) => {
-        if (task._id === taskId) {
-          newValue = { ...task, text: editedTask };
-        }
-      });
-      try {
-        await axios.put(
-          `http://localhost:8000/task/update/${taskId}`,
-          newValue
-        );
-
-        dispatch(updateTask({ taskId, newValue }));
-        closeEditOverlay();
-      } catch (error) {
-        alert("Failed to update the task. Please try again.");
-      }
+    try {
+      await axios.put(`http://localhost:8000/task/update/${taskId}`, newValue);
+      dispatch(updateTask({ taskId, newValue }));
+      closeEditOverlay();
+    } catch {
+      setError("Couldn’t save the task. Please try again.");
+      setSaving(false);
     }
-  }
-
-  function handleCancel() {
-    closeEditOverlay();
   }
 
   return (
-    <div className="edit-container">
-      <div className="edit-task-form">
-        <h1 className="edit-form-header">Edit Form</h1>
-        <div className="taskText-edit-section">
-          <h2 className="edit-headers">Task</h2>
+    <dialog
+      ref={dialogRef}
+      className="edit-dialog"
+      aria-labelledby={titleId}
+      onCancel={(e) => {
+        e.preventDefault(); // Escape key
+        closeEditOverlay();
+      }}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) closeEditOverlay(); // backdrop click
+      }}
+    >
+      <form className="edit__form" onSubmit={handleSubmit}>
+        <h2 id={titleId} className="edit__title">
+          Edit task
+        </h2>
+
+        <div>
+          <label htmlFor={inputId} className="edit__label">
+            Task
+          </label>
           <input
-            autoFocus
-            className="task-text edit-inputs"
+            id={inputId}
+            className="edit__input"
             type="text"
-            value={editedTask}
-            onChange={(e) => setEditedTask(e.target.value)}
+            value={text}
+            onChange={(e) => {
+              setText(e.target.value);
+              if (error) setError("");
+            }}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
           />
+          {error && (
+            <p id={errorId} className="edit__error" role="alert">
+              {error}
+            </p>
+          )}
         </div>
-        <div className="save-cancel-buttons">
-          <button onClick={handleSave} className="save-button"></button>
-          <button onClick={handleCancel} className="cancel-button"></button>
+
+        <div className="edit__actions">
+          <button
+            type="button"
+            className="edit__btn edit__btn--cancel"
+            onClick={closeEditOverlay}
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            className="edit__btn edit__btn--save"
+            disabled={saving}
+          >
+            {saving ? "Saving…" : "Save"}
+          </button>
         </div>
-      </div>
-    </div>
+      </form>
+    </dialog>
   );
 };
 

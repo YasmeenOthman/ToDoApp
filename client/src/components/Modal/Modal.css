@@ -6,7 +6,11 @@
   border: 0;
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-  animation: modal-in 0.2s ease;
+  /* animation: modal-in 0.2s ease; */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .modal::backdrop {
