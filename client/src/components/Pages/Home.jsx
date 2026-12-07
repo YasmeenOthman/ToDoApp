@@ -1,55 +1,79 @@
-import { Link, useNavigate } from "react-router-dom";
-import React from "react";
+import { Link } from "react-router-dom";
+import AddTaskIcon from "@mui/icons-material/AddTask";
+import EditIcon from "@mui/icons-material/Edit";
+import DoneAllIcon from "@mui/icons-material/DoneAll";
 import Quote from "./Quote";
-import { useEffect } from "react";
-
 import "./Home.css";
 
-const HomePage = () => {
+const FEATURES = [
+  {
+    title: "Create",
+    text: "Capture a task in seconds, right when it comes to mind.",
+    Icon: AddTaskIcon,
+  },
+  {
+    title: "Manage",
+    text: "Edit or delete tasks any time, and filter what you see.",
+    Icon: EditIcon,
+  },
+  {
+    title: "Track",
+    text: "Tick tasks off and watch your progress bar fill up.",
+    Icon: DoneAllIcon,
+  },
+];
+
+function Home() {
   const token = localStorage.getItem("token");
 
   return (
-    <>
-      <div className="homePage-container">
-        <div className="quote-section">
-          <Quote />
+    <main className="main-content">
+      <section className="hero-section">
+        <div className="hero-text">
+          <h1>Organize your day, one task at a time.</h1>
+
+          <p className="description">
+            Create tasks, track your progress and stay on top of your daily,
+            weekly and monthly goals, all in one place.
+          </p>
+
+          <div className="hero-buttons">
+            <Link to={token ? "/task" : "/signup"} className="cta-button">
+              {token ? "Go to my tasks" : "Get started"}
+            </Link>
+            {!token && (
+              <Link to="/login" className="cta-button cta-button--ghost">
+                Log in
+              </Link>
+            )}
+          </div>
         </div>
 
-        <div className="HomePage-Body">
-          <div className="section">
-            <div className="bodyText">
-              {" "}
-              <p className="upperText" id="about">
-                Welcome to our task management app, here organizing your tasks
-                has never been easier. With our intuitive and user-friendly
-                interface, you can effortlessly manage your daily, weekly, and
-                monthly tasks all in one place. Stay on top of your
-                responsibilities by creating tasks, setting due dates, and
-                assigning priorities.
-              </p>
-            </div>
-            {/* <CalendarComponent /> */}
-            <img src="./assets/4.gif" alt="homePageImage" />
+        <div className="task-preview" aria-hidden="true">
+          <div className="preview-task">Review project requirements</div>
+          <div className="preview-task preview-task--done">
+            Set up the database
           </div>
-          <div className="section">
-            <img src="./assets/3.gif" alt="homePageImage" />
-            <div className="bodyText">
-              <h2 className="lowerText">Plan Your Day .....</h2>
-              <p className="lowerText2">
-                Don't hesitate any longer—take the leap and register now to give
-                it a try!
-              </p>
-              <div className="homePageRegisterButton">
-                <Link to={!token ? "/signup" : "/Task"} className="cta-button">
-                  {!token ? "Sign Up" : "Start..."}
-                </Link>
-              </div>
-            </div>
-          </div>
+          <div className="preview-task">Enhance the user interface</div>
         </div>
+      </section>
+      <div className="hero-quote">
+        <Quote />
       </div>
-    </>
-  );
-};
 
-export default HomePage;
+      <section className="features">
+        {FEATURES.map(({ title, text, Icon }) => (
+          <div className="ft" key={title}>
+            <div className="bd">
+              <Icon />
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </section>
+    </main>
+  );
+}
+
+export default Home;
