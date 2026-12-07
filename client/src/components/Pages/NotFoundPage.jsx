@@ -1,23 +1,23 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import "./NotFound.css";
 
 const NotFoundPage = () => {
   return (
-    <div className="pageNotFound">
-      <div className="NotFoundMessage">
-        <h1>
-          OOPS... <span>!</span>
-        </h1>
-        <h2>Something's Not Right.</h2>
-        <p>
-          Please check the URL again or let us take you back to the homepage{" "}
+    <main className="notfound">
+      <div className="notfound__card">
+        <p className="notfound__code" aria-hidden="true">
+          404
         </p>
-        <Link to="/">
-          <button className="notFound-btn"> Back To Homepage </button>
+        <h1 className="notfound__title">Page not found</h1>
+        <p className="notfound__text">
+          The page you’re looking for doesn’t exist or may have moved. Check the
+          address, or head back and keep planning your day.
+        </p>
+        <Link to="/" className="notfound__btn">
+          Back to homepage
         </Link>
       </div>
-    </div>
+    </main>
   );
 };
 

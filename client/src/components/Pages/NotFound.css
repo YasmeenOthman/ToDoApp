@@ -1,55 +1,64 @@
-/* NotFound.css */
+.notfound {
+  min-height: 65vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+}
 
-.pageNotFound {
+.notfound__card {
+  max-width: 520px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  min-height: 88vh;
-  background-color: #f0f0f0;
-}
-
-.pageNotFound > div {
+  gap: 16px;
   text-align: center;
-  padding: 30px;
-  background-color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.NotFoundMessage {
-  font-size: 3rem;
-  color: gold;
+/* Yellow highlighter stripe behind the number */
+.notfound__code {
+  font-size: clamp(4.5rem, 16vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--black);
+  background: linear-gradient(transparent 62%, var(--yellow) 62%);
+  padding: 0 12px;
 }
 
-.NotFoundMessage span {
-  color:  gold;
+.notfound__title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--black);
 }
 
-.NotFoundMessage h2 {
-  font-size: 1.5rem;
-  margin-top: 10px;
-  color: #555;
+.notfound__text {
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
-.NotFoundMessage p {
-  font-size: 1rem;
-  color: #888;
-  margin-top: 5px;
+.notfound__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 0 32px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--yellow);
+  background: var(--black);
+  border-radius: 999px;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
 }
 
-.notFound-btn {
-  margin-top: 20px;
-  padding: 10px 20px;
-  background-color: gold;
-  color: #ffffff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s;
-  font-size: 1.25rem;
+.notfound__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
 
-.notFound-btn:hover {
-  background-color: #000000;
-  color: gold;
+@media (prefers-reduced-motion: reduce) {
+  .notfound__btn {
+    transition: none;
+  }
 }

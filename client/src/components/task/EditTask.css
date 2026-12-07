@@ -1,143 +1,134 @@
-.edit-container {
-  width: 50%;
+.edit-dialog {
+  width: min(520px, calc(100% - 32px));
+  padding: 0;
+  color: var(--black);
+  background: var(--card);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  /* animation: edit-in 0.2s ease; */
   position: absolute;
-  top: 15%;
-  left: 25%;
-  border-radius: 0.7rem;
-}
-.edit-task-form {
-  width: 100%;
-  height: 50vh;
-  overflow-y: scroll;
-  gap: 20px;
-  padding: 30px;
-  background-color: rgba(0, 0, 0, 0.89);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
-.edit-form-header {
-  color: gold;
-  font-family: fantasy;
-  background-color: black;
-  position: sticky;
-  top: -30px;
-  width: 100%;
+.edit-dialog::backdrop {
+  background: rgba(17, 17, 17, 0.55);
 }
 
-.quick-actions,
-.task-description,
-.taskText-edit-section,
-.dates {
-  background-color: rgb(39, 40, 39);
-  padding: 1.6rem;
-  min-height: 20%;
-  margin-bottom: 15px;
-}
-
-.dates {
+.edit__form {
   display: flex;
   flex-direction: column;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  align-items: center;
-  justify-content: center;
+  gap: 16px;
+  padding: 28px;
 }
 
-.edit-inputs {
-  padding: 0.8rem;
+.edit__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.edit__label {
+  display: block;
+  margin-bottom: 8px;
   font-size: 0.95rem;
-  border-radius: 0.5rem;
-  outline: none;
-  border: none;
+  font-weight: 600;
+}
+
+.edit__input {
   width: 100%;
-  background-color: transparent;
-  color: beige;
+  height: 52px;
+  padding: 0 18px;
+  font-size: 1rem;
+  color: var(--black);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
 }
 
-.edit-headers {
-  color: rgb(221, 200, 43);
-  font-family: fantasy;
-  font-weight: 100;
-  font-size: 1.2rem;
+.edit__input:focus {
+  border-color: var(--black);
+  outline: 3px solid var(--yellow);
+  outline-offset: 0;
 }
 
-.quick-actions-buttons {
-  width: 30%;
-  height: 45px;
-  margin-right: 20px;
-  font-size: 0.85rem;
-  border-radius: 20px;
-  border-color: black;
-  color: gray;
-  padding: 15px;
-  box-shadow: 2px 3px #000000a5;
+.edit__input[aria-invalid="true"] {
+  border-color: #b42318;
 }
 
-.dates-inputs {
-  width: 70%;
-  height: 40px;
-  border-radius: 0.55rem;
-  border: none;
-  padding: 15px;
+.edit__error {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #b42318;
 }
-.save-cancel-buttons {
+
+.edit__actions {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  margin-top: 30px;
-}
-.save-button,
-.cancel-button {
-  width: 15%;
-  height: 3.25rem;
-  margin-right: 20px;
-  font-size: 1.2rem;
-  border-radius: 20px;
-  border: none;
-  font-family: fantasy;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
 }
 
-.cancel-button {
-  background-color: black;
-  color: gold;
-}
-.cancel-button::after {
-  font-size: 1.1rem;
-  content: "Cancel";
-}
-.cancel-button:hover {
-  background-color: rgb(130, 4, 4);
-  color: white;
+.edit__btn {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
 }
 
-.cancel-button:hover::after {
-  content: "X";
+.edit__btn--cancel {
+  color: var(--black);
+  background: #f0f0ea;
 }
 
-.save-button {
-  background-color: black;
-  color: gold;
-}
-.save-button::after {
-  font-size: 1.2rem;
-  content: "Save";
-}
-.save-button:hover {
-  background-color: rgba(38, 114, 38, 0.918);
-  color: white;
+.edit__btn--cancel:hover {
+  background: #e6e6df;
 }
 
-.save-button:hover::after {
-  content: "✓";
+.edit__btn--save {
+  color: var(--black);
+  background: var(--yellow);
 }
 
-::placeholder {
-  color: rgba(160, 160, 160, 0.807);
-  padding-top: 10px;
+.edit__btn--save:hover:not(:disabled) {
+  background: var(--yellow-dark);
 }
 
-@media screen and (max-width: 768px) {
-  .edit-container {
+.edit__btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@keyframes edit-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .edit__form {
+    padding: 24px 20px;
+  }
+  .edit__actions {
+    flex-direction: column-reverse;
+  }
+  .edit__btn {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edit-dialog {
+    animation: none;
   }
 }
