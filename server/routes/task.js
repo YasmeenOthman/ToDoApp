@@ -1,5 +1,5 @@
 const router = require("express").Router();
-const verifyToken = require("../Middleware/auth");
+const verifyToken = require("../middleware/auth");
 const {
   getUserTasks,
   getTask,
