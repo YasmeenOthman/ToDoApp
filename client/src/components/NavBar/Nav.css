@@ -70,6 +70,50 @@
   background: var(--yellow-dark);
 }
 
+/* ---------- Profile chip ---------- */
+.nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0 4px 0 8px;
+  padding: 0 14px 0 6px;
+  color: var(--black);
+  background: #f6f6f1;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.nav-user__avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--yellow);
+  border-radius: 50%;
+}
+
+.nav-user__name {
+  max-width: 140px;
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Visible to screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 /* ---------- Hamburger (mobile only) ---------- */
 .nav-toggle {
   display: none;
@@ -123,5 +167,13 @@
 
   .nav-link {
     justify-content: flex-start;
+  }
+  .nav-user {
+    margin: 4px 0;
+    border-radius: 12px;
+  }
+
+  .nav-user__name {
+    max-width: none;
   }
 }
