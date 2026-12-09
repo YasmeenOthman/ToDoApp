@@ -6,6 +6,7 @@ import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import toastOptions from "../../Toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { setToken } from "../../auth";
 import "./login.css";
 
 const Login = () => {
@@ -24,7 +25,8 @@ const Login = () => {
     setSubmitting(true);
     try {
       const res = await axios.post("http://localhost:8000/user/login", user);
-      localStorage.setItem("token", res.data.token);
+      // localStorage.setItem("token", res.data.token);
+      setToken(res.data.token);
       toast.success("Welcome back!", {
         ...toastOptions,
         autoClose: 1200,

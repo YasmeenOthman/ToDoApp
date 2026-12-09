@@ -3,6 +3,7 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import EmailIcon from "@mui/icons-material/Email";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "../../auth";
 import "./footer.css";
 
 // TODO: replace these with your real links
@@ -15,7 +16,8 @@ const COMPACT_ROUTES = ["/login", "/signup"];
 
 function Footer() {
   const { pathname } = useLocation();
-  const token = localStorage.getItem("token");
+  // const token = localStorage.getItem("token");
+  const { token } = useAuth();
 
   const scrollToTop = () => {
     const reduce = window.matchMedia(

@@ -6,6 +6,7 @@ import Nav from "./components/NavBar/Nav.jsx";
 import HomePage from "./components/Pages/Home.jsx";
 import NotFoundPage from "./components/Pages/NotFoundPage.jsx";
 import Footer from "./components/footer/footer.jsx";
+import AuthWrapper from "./components/AuthWrapper.jsx";
 
 function App() {
   return (
@@ -18,7 +19,9 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/signup" element={<SignUp />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/task" element={<Task />} />
+            <Route element={<AuthWrapper />}>
+              <Route path="/task" element={<Task />} />
+            </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
