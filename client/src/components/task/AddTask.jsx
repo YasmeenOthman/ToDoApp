@@ -4,14 +4,17 @@ import AddTaskIcon from "@mui/icons-material/AddTask";
 import { green } from "@mui/material/colors";
 
 import axios from "axios";
-import jwt_decode from "jwt-decode";
+// add
+import { useAuth } from "../../auth";
 
 const AddTask = () => {
   const dispatch = useDispatch();
   const newTaskText = useSelector((state) => state.tasks.newTaskText);
-  let token = localStorage.getItem("token");
-  let decodedToken = jwt_decode(token);
-  let userId = decodedToken.userId;
+  // let token = localStorage.getItem("token");
+  // let decodedToken = jwt_decode(token);
+  // let userId = decodedToken.userId;
+  const { token, user } = useAuth();
+  const userId = user?.userId;
 
   function handleChange(e) {
     dispatch(updateNewTaskText(e.target.value));
