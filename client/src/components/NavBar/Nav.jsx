@@ -19,6 +19,7 @@ const Nav = () => {
   // const token = localStorage.getItem("token");
 
   const { token } = useAuth();
+  console.log(token);
 
   const closeMenu = () => setIsNavExpanded(false);
 
