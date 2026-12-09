@@ -2,10 +2,10 @@ const router = require("express").Router();
 const verifyToken = require("../middleware/auth");
 const {
   getUserTasks,
+  getTask,
   createTask,
   deleteTask,
   updateTask,
-  getTask,
 } = require("../controllers/task");
 
 // CRUD operation
