@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+// import axios from "axios";
+import api from "../../api";
 import { ToastContainer, toast } from "react-toastify";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
@@ -60,7 +61,8 @@ const SignUp = () => {
 
     setSubmitting(true);
     try {
-      await axios.post("http://localhost:8000/user/signup", user);
+      // await axios.post("http://localhost:8000/user/signup", user);
+      await api.post("/user/signup", user);
       toast.success("Account created! Taking you to log in…", {
         ...toastOptions,
         autoClose: 1200,

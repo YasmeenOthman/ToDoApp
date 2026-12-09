@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+// import axios from "axios";
+import api from "../../api";
 import { ToastContainer, toast } from "react-toastify";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
@@ -24,7 +25,8 @@ const Login = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const res = await axios.post("http://localhost:8000/user/login", user);
+      // const res = await axios.post("http://localhost:8000/user/login", user);
+      const res = await api.post("/user/login", user);
       // localStorage.setItem("token", res.data.token);
       setToken(res.data.token);
       toast.success("Welcome back!", {
