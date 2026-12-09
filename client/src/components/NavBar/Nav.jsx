@@ -7,6 +7,7 @@ import HomeIcon from "@mui/icons-material/Home";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import Modal from "../Modal/Modal";
+import ProfileMenu from "./ProfileMenu";
 import "./Nav.css";
 
 const linkClass = ({ isActive }) =>
@@ -63,11 +64,12 @@ const Nav = () => {
                 Tasks
               </NavLink>
 
-              {user?.username && (
+              {/* {user?.username && (
                 <span className="nav-user" title={user.username}>
                   <span className="nav-user__avatar" aria-hidden="true">
                     {user.username.charAt(0).toUpperCase()}
                   </span>
+                  
                   <span className="sr-only">Signed in as </span>
                   <span className="nav-user__name">{user.username}</span>
                 </span>
@@ -79,7 +81,22 @@ const Nav = () => {
               >
                 <LogoutIcon fontSize="small" />
                 Log out
-              </button>
+              </button> */}
+              {user?.username ? (
+                <ProfileMenu
+                  user={user}
+                  onLogout={() => setIsModalOpen(true)}
+                />
+              ) : (
+                <button
+                  type="button"
+                  className="nav-link"
+                  onClick={() => setIsModalOpen(true)}
+                >
+                  <LogoutIcon fontSize="small" />
+                  Log out
+                </button>
+              )}
             </>
           ) : (
             <>

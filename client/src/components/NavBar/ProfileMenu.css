@@ -1,0 +1,157 @@
+.profile {
+  position: relative;
+  margin-left: 8px;
+}
+
+.profile__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px 0 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--black);
+  background: #f6f6f1;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.profile__btn:hover {
+  background: #eeeee8;
+}
+
+.profile__avatar {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--yellow);
+  border-radius: 50%;
+}
+
+.profile__avatar--lg {
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+}
+
+.profile__name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile__chevron {
+  transition: transform 0.15s;
+}
+
+.profile__chevron--open {
+  transform: rotate(180deg);
+}
+
+/* ---------- Dropdown panel ---------- */
+.profile__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 250px;
+  padding: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  animation: profile-in 0.15s ease;
+}
+
+.profile__info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding: 10px 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile__fullname {
+  font-weight: 700;
+  color: var(--black);
+}
+
+.profile__email {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.profile__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--black);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.profile__item:hover {
+  background: #f0f0ea;
+}
+
+@keyframes profile-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* In the hamburger menu the panel opens inline instead of floating */
+@media screen and (max-width: 768px) {
+  .profile {
+    margin: 4px 0;
+  }
+  .profile__btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .profile__chevron {
+    margin-left: auto;
+  }
+  .profile__name {
+    max-width: none;
+  }
+  .profile__panel {
+    position: static;
+    margin-top: 6px;
+    box-shadow: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile__panel {
+    animation: none;
+  }
+  .profile__chevron {
+    transition: none;
+  }
+}

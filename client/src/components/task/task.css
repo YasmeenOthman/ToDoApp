@@ -60,6 +60,13 @@
   transform: scale(0.98);
 }
 
+.tasks-greeting {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
 /* ---------- Task list (TasksContainer.jsx) ---------- */
 .task-list {
   display: flex;
