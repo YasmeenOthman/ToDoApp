@@ -8,13 +8,16 @@ import AddTask from "./AddTask";
 import TaskProgress from "./TaskProgress";
 import TaskFilters from "./TaskFilters";
 import TasksContainer from "./TasksContainer";
+
+import { clearToken, useAuth } from "../../auth";
 import "./task.css";
 
 const Task = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [filter, setFilter] = useState("all");
-  const token = localStorage.getItem("token");
+  // const token = localStorage.getItem("token");
+  const { token } = useAuth();
 
   useEffect(() => {
     if (!token) {
@@ -26,7 +29,8 @@ const Task = () => {
     try {
       userId = jwt_decode(token).userId;
     } catch {
-      localStorage.removeItem("token");
+      // localStorage.removeItem("token");
+      clearToken();
       navigate("/"); // change to your login route
       return;
     }

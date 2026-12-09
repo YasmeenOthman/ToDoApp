@@ -1,12 +1,15 @@
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../auth";
+
 const AuthWrapper = () => {
   const location = useLocation();
-  const token = !!JSON.parse(localStorage.getItem("token"));
+  const { isLoggedIn } = useAuth();
 
-  return token ? (
+  return isLoggedIn ? (
     <Outlet />
   ) : (
     <Navigate to="/login" replace state={{ from: location }} />
   );
 };
 
-//   https://stackoverflow.com/questions/70704613/react-router-dom-navigate-method-is-not-working-properly
+export default AuthWrapper;

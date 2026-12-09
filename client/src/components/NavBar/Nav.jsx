@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import { clearToken, useAuth } from "../../auth";
 import LogoutIcon from "@mui/icons-material/Logout";
 import TaskIcon from "@mui/icons-material/Task";
 import HomeIcon from "@mui/icons-material/Home";
@@ -15,12 +16,15 @@ const Nav = () => {
   const [isNavExpanded, setIsNavExpanded] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const navigate = useNavigate();
-  const token = localStorage.getItem("token");
+  // const token = localStorage.getItem("token");
+
+  const { token } = useAuth();
 
   const closeMenu = () => setIsNavExpanded(false);
 
   const handleLogoutConfirm = () => {
-    localStorage.removeItem("token");
+    // localStorage.removeItem("token");
+    clearToken();
     setIsModalOpen(false);
     closeMenu();
     navigate("/");

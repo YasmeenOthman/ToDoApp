@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../../auth";
 import AddTaskIcon from "@mui/icons-material/AddTask";
 import EditIcon from "@mui/icons-material/Edit";
 import DoneAllIcon from "@mui/icons-material/DoneAll";
@@ -24,7 +25,8 @@ const FEATURES = [
 ];
 
 function Home() {
-  const token = localStorage.getItem("token");
+  // const token = localStorage.getItem("token");
+  const { token } = useAuth();
 
   return (
     <main className="main-content">
