@@ -7,7 +7,14 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 
 // middleware
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://palnner.netlify.app/", // your deployed frontend
+    ],
+  }),
+);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 

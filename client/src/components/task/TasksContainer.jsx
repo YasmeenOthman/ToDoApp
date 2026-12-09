@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { ToastContainer, toast } from "react-toastify";
-import axios from "axios";
+// import axios from "axios";
+import api from "../../api";
 import "react-toastify/dist/ReactToastify.css";
 
 import { updateTask, deleteTask } from "../../slices/tasksSlice";
@@ -42,9 +43,10 @@ const TasksContainer = ({ filter = "all" }) => {
 
   const handleDeleteConfirm = async () => {
     try {
-      const res = await axios.delete(
-        `http://localhost:8000/task/delete/${deleteTaskId}`,
-      );
+      // const res = await axios.delete(
+      //   `http://localhost:8000/task/delete/${deleteTaskId}`,
+      // );
+      const res = await api.delete(`/task/delete/${deleteTaskId}`);
       toast.success(res.data.msg, toastOptions);
       dispatch(deleteTask(deleteTaskId));
     } catch (error) {
@@ -66,7 +68,8 @@ const TasksContainer = ({ filter = "all" }) => {
     };
 
     try {
-      await axios.put(`http://localhost:8000/task/update/${taskId}`, newValue);
+      // await axios.put(`http://localhost:8000/task/update/${taskId}`, newValue);
+      await api.put(`/task/update/${taskId}`, newValue);
       dispatch(updateTask({ taskId, newValue }));
     } catch (error) {
       toast.error(error.response?.data?.msg || error.message, toastOptions);

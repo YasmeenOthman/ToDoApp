@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Navigate } from "react-router-dom";
-import axios from "axios";
+// import axios from "axios";
+import api from "../../api";
 
 import { useAuth } from "../../auth"; // adjust the path to where auth.js lives
 import { setTasks } from "../../slices/tasksSlice";
@@ -20,8 +21,14 @@ const Task = () => {
   useEffect(() => {
     if (!token || !userId) return;
 
-    axios
-      .get(`http://localhost:8000/task/${userId}`, {
+    // axios
+    //   .get(`http://localhost:8000/task/${userId}`, {
+    //     headers: { Authorization: `Bearer ${token}` },
+    //   })
+    //   .then((res) => dispatch(setTasks(res.data)))
+    //   .catch((err) => console.log(err));
+    api
+      .get(`/task/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => dispatch(setTasks(res.data)))
