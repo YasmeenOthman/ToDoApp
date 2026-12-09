@@ -14,7 +14,7 @@ app.use(express.json());
 // handle different routes
 app.use("/user", require("./routes/user"));
 app.use("/task", require("./routes/task"));
-app.use("/", require("./routes/filter"));
+// app.use("/", require("./routes/filter"));
 
 app.listen(PORT, () => {
   console.log(`Server is start listening on port ${PORT}`);
