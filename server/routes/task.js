@@ -5,7 +5,7 @@ const {
   createTask,
   deleteTask,
   updateTask,
-  getTask
+  getTask,
 } = require("../controllers/task");
 
 // CRUD operation
