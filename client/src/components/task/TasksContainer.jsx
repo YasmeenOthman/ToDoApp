@@ -107,7 +107,7 @@ const TasksContainer = ({ filter = "all" }) => {
           modalTitle="Delete task"
           message="This task will be removed from your list."
           confirmLabel="Delete"
-          danger
+          // danger
           onCancel={() => setIsModalOpen(false)}
           onConfirm={handleDeleteConfirm}
         />
