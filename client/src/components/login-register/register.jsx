@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 // import axios from "axios";
-import api from "../../api";
+import api, { getErrorMessage } from "../../api";
 import { ToastContainer, toast } from "react-toastify";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
@@ -69,7 +69,7 @@ const SignUp = () => {
         onClose: () => navigate("/login"),
       });
     } catch (err) {
-      toast.error(err.response?.data?.msg || "Signup failed", toastOptions);
+      toast.error(getErrorMessage(err) || "Signup failed", toastOptions);
       setSubmitting(false);
     }
   };

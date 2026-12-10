@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
-// import axios from "axios";
-import api from "../../api";
+import api, { getErrorMessage } from "../../api";
 import { updateTask } from "../../slices/tasksSlice";
 import "./EditTask.css";
 
@@ -40,12 +39,15 @@ const EditTask = ({ taskId, tasks, closeEditOverlay }) => {
     setError("");
 
     try {
-      // await axios.put(`http://localhost:8000/task/update/${taskId}`, newValue);
       await api.put(`task/update/${taskId}`, newValue);
       dispatch(updateTask({ taskId, newValue }));
       closeEditOverlay();
     } catch {
-      setError("Couldn’t save the task. Please try again.");
+      // setError("Couldn’t save the task. Please try again.");
+      setError(
+        getErrorMessage(error, "Couldn’t save the task. Please try again."),
+      );
+    } finally {
       setSaving(false);
     }
   }

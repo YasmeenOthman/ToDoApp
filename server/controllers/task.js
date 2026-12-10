@@ -14,7 +14,9 @@ const createTask = async (req, res) => {
 
     res.send(`New task "${newTask.text}" created by ${newTask.author}`);
   } catch (error) {
-    res.status(500).send("Can not create a new task ,Internal server error");
+    res
+      .status(500)
+      .json({ msg: "Can not create a new task ,Internal server error" });
   }
 };
 // Retrieve all tasks for specific user
@@ -50,7 +52,7 @@ const updateTask = async (req, res) => {
     res.json({ msg: "updated successfully...", newValue });
   } catch (error) {
     ``;
-    res.status(400).send({ msg: "Can not update", error });
+    res.status(400).json({ msg: "Can not update", error });
   }
 };
 
@@ -88,10 +90,36 @@ const getTask = async (req, res) => {
   }
 };
 
+// delete many tasks at once
+const deleteSelectedTasks = async (req, res, next) => {
+  try {
+    const { ids } = req.body;
+
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return res
+        .status(400)
+        .json({ code: "NO_IDS", msg: "No tasks selected." });
+    }
+
+    const result = await Task.deleteMany({
+      _id: { $in: ids },
+      author: req.user.userId, // so people can only delete their own tasks
+    });
+    res.json({
+      msg: `Deleted ${result.deletedCount} tasks`,
+      deletedCount: result.deletedCount,
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ msg: "Internal server error", err });
+  }
+};
+
 module.exports = {
   createTask,
   getUserTasks,
   deleteTask,
   updateTask,
   getTask,
+  deleteSelectedTasks,
 };

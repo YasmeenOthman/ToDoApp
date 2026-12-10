@@ -55,7 +55,7 @@ const loginUser = async (req, res) => {
         const token = jwt.sign(
           { userId: userFound._id, username: userFound.username },
           process.env.TOKEN_KEY,
-          { expiresIn: "2h" }
+          { expiresIn: "2h" },
         );
         // save user token
         user.token = token;
@@ -69,6 +69,7 @@ const loginUser = async (req, res) => {
     }
   } catch (err) {
     console.log(err);
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 

@@ -1,6 +1,6 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-// const socketio = require("./socketio");
 const connection = require("./database/connection");
 
 const app = express();
@@ -22,7 +22,16 @@ app.use(express.json());
 // handle different routes
 app.use("/user", require("./routes/user"));
 app.use("/task", require("./routes/task"));
-// app.use("/", require("./routes/filter"));
+
+// app.use((err, req, res, next) => {
+//   console.error(err); // full details go to the Render logs only
+//   res.status(err.status || 500).json({
+//     code: "SERVER_ERROR",
+//     msg: err.status
+//       ? err.message
+//       : "Something went wrong on our side. Please try again.",
+//   });
+// });
 
 app.listen(PORT, () => {
   console.log(`Server is start listening on port ${PORT}`);
