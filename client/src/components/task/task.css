@@ -13,6 +13,7 @@
   display: flex;
   gap: 12px;
   width: 100%;
+  height: 100px;
 }
 
 .taskInput {
@@ -72,6 +73,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  max-height: 50vh;
+  padding: 10px;
+  overflow: scroll;
+  border-radius: 12px;
 }
 
 .task-empty {
@@ -183,18 +189,6 @@
   cursor: not-allowed;
 }
 
-/* ---------- Mobile ---------- */
-@media screen and (max-width: 600px) {
-  .tasks-page {
-    padding: 24px 16px;
-  }
-  .form__input {
-    flex-direction: column;
-  }
-  .addTodoBtn {
-    width: 100%;
-  }
-}
 /* ---------- Header and progress (Task.jsx, TaskProgress.jsx) ---------- */
 .tasks-title {
   font-size: 2rem;
@@ -227,6 +221,7 @@
 }
 
 /* ---------- Filters (TaskFilters.jsx) ---------- */
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -255,4 +250,90 @@
   color: var(--yellow);
   background: var(--black);
   border-color: var(--black);
+}
+
+/* ---------- Bulk selection bar (TasksContainer.jsx) ---------- */
+.bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.bulk-count {
+  font-weight: 600;
+  color: var(--black);
+}
+
+.bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.bulk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--black);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.bulk-btn:hover:not(:disabled) {
+  background: #f0f0ea;
+}
+
+.bulk-btn--danger {
+  color: #fff;
+  background: #b42318;
+  border-color: #b42318;
+}
+
+.bulk-btn--danger:hover:not(:disabled) {
+  background: #912018;
+}
+
+.bulk-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Selectable cards ---------- */
+.task-card--select {
+  cursor: pointer;
+  padding: 16px 18px; /* no action buttons here, so use the normal padding */
+}
+
+.task-card--select:hover {
+  transform: none; /* no lift while selecting */
+}
+
+.task-card--selected {
+  background: #fff8d6;
+  border-color: var(--black);
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 600px) {
+  .tasks-page {
+    padding: 24px 16px;
+  }
+  .form__input {
+    flex-direction: column;
+  }
+  .taskInput {
+    height: 52px;
+  }
+  .addTodoBtn {
+    width: 100%;
+  }
 }

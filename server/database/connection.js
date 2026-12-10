@@ -1,14 +1,22 @@
 const mongoose = require("mongoose");
-require("dotenv").config();
-const URI = process.env.MONGODB_URL;
 
 mongoose.set("strictQuery", false);
-main()
-  .then(() => console.log("DB connected successfully"))
-  .catch((err) => console.log(err));
 
 async function main() {
-  await mongoose.connect(URI);
+  const URI = process.env.MONGODB_URL;
+
+  if (!URI) {
+    console.error("MONGODB_URL is not set");
+    process.exit(1);
+  }
+
+  try {
+    await mongoose.connect(URI, { serverSelectionTimeoutMS: 5000 });
+    console.log("DB connected successfully");
+  } catch (err) {
+    console.error("Database connection failed:", err.message);
+    process.exit(1); // the failure is obvious in the Render logs
+  }
 }
 
 module.exports = main();

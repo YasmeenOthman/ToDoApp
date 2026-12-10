@@ -5,6 +5,7 @@ const {
   getTask,
   createTask,
   deleteTask,
+  deleteSelectedTasks,
   updateTask,
 } = require("../controllers/task");
 
@@ -14,5 +15,6 @@ router.get("/edit/:taskId", getTask);
 router.post("/create", verifyToken, createTask);
 router.put("/update/:taskId", updateTask);
 router.delete("/delete/:id", deleteTask);
+router.post("/delete-many", verifyToken, deleteSelectedTasks);
 
 module.exports = router;
